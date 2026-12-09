@@ -1,0 +1,9 @@
+font.size: 11
+axes.spines.top: True
+axes.spines.right: True
+axes.linewidth: 0.8
+lines.linewidth: 2
+xtick.direction: in
+ytick.direction: in
+savefig.facecolor: white
+pdf.fonttype: 42

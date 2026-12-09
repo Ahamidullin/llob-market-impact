@@ -1,0 +1,9 @@
+{
+  "run_id": "base-001",
+  "D": 1.0, "J": 1.0, "T": 1.0,
+  "stationary_nu": 1.0,
+  "r_min": 0.1, "r_max": 1000, "points": 201,
+  "quadrature_nodes": 96,
+  "trajectory_rates": [0.1, 1, 10, 100, 1000],
+  "trajectory_intervals": 100
+}
