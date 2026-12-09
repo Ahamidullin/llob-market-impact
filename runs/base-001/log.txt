@@ -1,0 +1,5 @@
+python src/base.py configs/base.json
+Code: e614beeee3568ed4cd6d452a5a482429079784fe
+UTC: 2026-12-09T20:47:26.270249+00:00
+Input: Donier et al. PDF 2015-03-03, eqs. 4–6,12.
+Environment: requirements.txt. Checks passed. Pending independent review. PDF readings approximate.
