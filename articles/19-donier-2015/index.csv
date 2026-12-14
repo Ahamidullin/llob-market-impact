@@ -1,2 +1,3 @@
 run_id,owner,purpose,input,code_version,status,path
 base-001,3,Стационарный стакан и постоянный темп,PDF 2015-03-03,e614bee,self_checked,runs/base-001
+dynamics-001,4,Траектории и динамика (рис. 3/6/7),base-001,sha256-c89310a1b6b5,self_checked,runs/dynamics-001

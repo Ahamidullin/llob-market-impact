@@ -1,0 +1,18 @@
+{
+  "run_id": "dynamics-001",
+  "input": "base-001",
+  "grids": [
+    400,
+    800,
+    1600
+  ],
+  "history_nodes": 6,
+  "decay_nodes": 96,
+  "fixed_Q": 1.0,
+  "figure7": {
+    "m": 1,
+    "T": 1,
+    "gamma": 0.1,
+    "zeta": 1
+  }
+}

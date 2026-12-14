@@ -1,0 +1,7 @@
+{
+  "run_id": "example-001",
+  "D": 1.0, "J": 1.0,
+  "ends": [0.5, 1, 2],
+  "rates": [1, 2, 0],
+  "steps_per_phase": 150
+}

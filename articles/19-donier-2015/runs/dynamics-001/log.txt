@@ -1,0 +1,17 @@
+python src/dynamics.py configs/dynamics.json
+2026-12-14T22:15:29.365911+00:00
+Python 3.13.1, NumPy 2.4.6, arm64
+Input: base-001. Source archive, SHA-256 below.
+Numerical checks only. PDF readings approximate. Independent review pending.
+c89310a1b6b57ac69b5bb4c00adc4d96f3c3bd1b752bbadc123eb1e08a92073a  src/solver.py
+97d2051ee7286790fd8e705a6bf181010016f61890f99bc7b8b180c8c24ea45f  src/dynamics.py
+e0ba6dc51e7c4141b496364af242b8f208520914c20af8dc45c65d33d59e5f49  src/validation.py
+fc8fc5e3c572475175e50cf128b1a040cc9c3ba25efc1cd307b7e4f4ea57f7b2  src/base.py
+b671dd4e2d821c65684564b95b84d07698075c38934927ead3794f7a925ce9b0  requirements.txt
+092180a65246468ecb202a839866fe0fd34326e12b7c797af109bbcdfd4731b6  runs/base-001/config.json
+17ffd4728a4283f143eccd67ea240473b66f5fbbfb1538570a631d5b0965ff76  runs/base-001/execution.csv
+302a4e718a9e4dd556966b5496b1c101676a5a0947adb225711ed0061ee7bf12  reference/dynamics.csv
+9450bc0948b557c67d89842d1ca5040db4c6be11f90040cce7e1f237b0540922  materials/article.pdf
+f72e078f7c3df654ed8c660ef8fdf7d08230b2ca2f2522a15bba6c4105596a90  src/plot_dynamics.py
+3d95920ac30400d8d595b28a35d0f5fa7a702de06e38112a163d9598f4dd7956  style.mplstyle
+Plot command: python src/plot_dynamics.py runs/dynamics-001
