@@ -1,0 +1,15 @@
+python audit/book_figure4_overlay.py
+2026-12-16T21:21:02.667292+00:00
+Python 3.12.16, NumPy 2.3.5, pdfplumber 0.11.9
+Plot command: python audit/plot_book_figure4_overlay.py runs/book-figure4-overlay-001
+9450bc0948b557c67d89842d1ca5040db4c6be11f90040cce7e1f237b0540922  materials/article.pdf
+c1a4bd1cc0391f3db7d3cbc02a35fe34d23c99ff4b333bf445239a716b412682  runs/book-001/quotes.csv
+ddf9142cb0db7e1f6103d6a3c27234b5c7f269e31e1d5b280cdc51ba1e697d26  runs/book-figure4-quotes-001/metrics.csv
+de9d46c4d43e5d8902d8266e158f5d6a9caeab535a57475d71b65e1eed31b109  /Users/artur/Downloads/firefox/llob-market-impact-role4-dynamics/articles/19-donier-2015/audit/book_figure4_overlay.py
+9476f7578bea0cc9a299b866283e6a91c5d70c8d94b9e02a2cfe596998f25c22  audit/book_figure4.py
+9446da6665ff4546644cbe09c224e37a47062d37e4d897b10565a0ce5d68d74e  audit/book_figure4_quotes.py
+7e9c3f489c796176dd6db70a7ffdab82b3da3eff1fb4b42610fed78aeba493b8  audit/check.py
+b06476a88b0bee8c24424a8ed5785200e8daf826ae6f4891a142d3e4027ef510  audit/requirements.txt
+f149874ed23a19c24b723cfb94cdef5f21495a3917efd2489b096e0aa93dc902  audit/plot_book_figure4_overlay.py
+e1319c42545965f390b7a624d7b72f9d83062938ab2256485a1b174e3845a315  reference/read_book.py
+3d95920ac30400d8d595b28a35d0f5fa7a702de06e38112a163d9598f4dd7956  style.mplstyle

@@ -1,0 +1,19 @@
+python src/book.py configs/book.json
+2026-12-16T21:00:05.666797+00:00
+Python 3.12.2, NumPy 2.3.2, arm64
+Input: dynamics-001. Source archive, SHA-256 below.
+bd2e86216f598f263739a6ef1400a5252d1d2c3c41db9d878135b1ad6fe4412d  configs/book.json
+3d95920ac30400d8d595b28a35d0f5fa7a702de06e38112a163d9598f4dd7956  style.mplstyle
+a7a96e32fe8ed9f50bfc68661708d93af7407874c48843d598b98227b05cc405  src/book.py
+c89310a1b6b57ac69b5bb4c00adc4d96f3c3bd1b752bbadc123eb1e08a92073a  src/solver.py
+e0ba6dc51e7c4141b496364af242b8f208520914c20af8dc45c65d33d59e5f49  src/validation.py
+6891846f7f3841561a89fab9805f3a4831be655c8b3f5de2d255385445c53feb  src/plot_book.py
+e1319c42545965f390b7a624d7b72f9d83062938ab2256485a1b174e3845a315  reference/read_book.py
+5a532a413ffdf394c62c9372e1b6581330fa5212403d563a56fb23d6f42f9bd6  runs/dynamics-001/config.json
+092180a65246468ecb202a839866fe0fd34326e12b7c797af109bbcdfd4731b6  runs/base-001/config.json
+39098a6225463658187334232be2fb5eaab5eefff7fbc32d4e76f24d3a122d0c  reference/book.csv
+9450bc0948b557c67d89842d1ca5040db4c6be11f90040cce7e1f237b0540922  materials/article.pdf
+524e96b4e0be1c8cdda50e1effd5df08e1c2d6bdb2df9cf2deec91580c4e0053  runs/dynamics-001/stop_1.csv
+4d45f15c45304b9ecaf6934a3bd3ad1d77988435e2819f297355848a71f60d44  runs/dynamics-001/stop_10.csv
+e40219cd38457b9a89372e418d4c6ef1cdcad5c3ffda0ba4f27a64efc01bf64e  runs/dynamics-001/stop_100.csv
+Plot command: python src/plot_book.py runs/book-001

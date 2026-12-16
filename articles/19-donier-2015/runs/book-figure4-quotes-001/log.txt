@@ -1,0 +1,12 @@
+python audit/book_figure4_quotes.py
+2026-12-16T21:17:00.946102+00:00
+Python 3.12.16, NumPy 2.3.5, pdfplumber 0.11.9
+Plot command: python audit/plot_book_figure4_quotes.py runs/book-figure4-quotes-001
+9450bc0948b557c67d89842d1ca5040db4c6be11f90040cce7e1f237b0540922  materials/article.pdf
+9446da6665ff4546644cbe09c224e37a47062d37e4d897b10565a0ce5d68d74e  /Users/artur/Downloads/firefox/llob-market-impact-role4-dynamics/articles/19-donier-2015/audit/book_figure4_quotes.py
+9476f7578bea0cc9a299b866283e6a91c5d70c8d94b9e02a2cfe596998f25c22  audit/book_figure4.py
+7e9c3f489c796176dd6db70a7ffdab82b3da3eff1fb4b42610fed78aeba493b8  audit/check.py
+b06476a88b0bee8c24424a8ed5785200e8daf826ae6f4891a142d3e4027ef510  audit/requirements.txt
+6f0ce9d6dfde883714fb8cf0c48e93e6e7826cccfda5311c16a65f9f757df387  audit/plot_book_figure4_quotes.py
+e1319c42545965f390b7a624d7b72f9d83062938ab2256485a1b174e3845a315  reference/read_book.py
+3d95920ac30400d8d595b28a35d0f5fa7a702de06e38112a163d9598f4dd7956  style.mplstyle

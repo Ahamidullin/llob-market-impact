@@ -1,0 +1,29 @@
+{
+  "max_abs_phi_at_mid": 5.032918526381991e-13,
+  "max_relative_quote_mass_error": 3.038329136895168e-10,
+  "max_scaled_quote_quadrature_delta": 2.5344816254809845e-11,
+  "max_abs_similarity_delta": 2.1316282072803006e-14,
+  "max_abs_scaling_collapse_error": 3.9968028886505635e-15,
+  "early_relaxation": [
+    {
+      "r": 1,
+      "lag_over_T": 0.0001,
+      "leading_coefficient": 0.9949994827365471
+    },
+    {
+      "r": 1,
+      "lag_over_T": 0.01,
+      "leading_coefficient": 0.9500663720700697
+    },
+    {
+      "r": 10,
+      "lag_over_T": 0.0001,
+      "leading_coefficient": 0.9949693711178265
+    },
+    {
+      "r": 10,
+      "lag_over_T": 0.01,
+      "leading_coefficient": 0.9473831739819594
+    }
+  ]
+}

@@ -3,7 +3,7 @@
 
 | Статья | Результат | Воспроизведение |
 |---|---|---|
-| № 19 · Donier, Bonart, Mastromatteo, Bouchaud (2015). *A fully consistent, minimal model for non-linear market impact* | [Отчёт участника 3](articles/19-donier-2015/report/role-3.pdf) · [рисунок 2](articles/19-donier-2015/runs/base-001/figure2.png) | [Инструкции и формат передачи](articles/19-donier-2015/README.md) · [индекс прогонов](articles/19-donier-2015/index.csv) |
+| № 19 · Donier, Bonart, Mastromatteo, Bouchaud (2015). *A fully consistent, minimal model for non-linear market impact* | [Отчёт участника 3](articles/19-donier-2015/report/role-3.pdf) · [рисунок 2](articles/19-donier-2015/runs/base-001/figure2.png) · [профили и эксперимент участника 5](articles/19-donier-2015/ROLE5.md) | [Инструкции и формат передачи](articles/19-donier-2015/README.md) · [индекс прогонов](articles/19-donier-2015/index.csv) |
 
 ## Добавление следующей статьи
 Создайте папку `articles/<номер>-<автор>-<год>/` и добавьте строку в каталог выше. В README статьи укажите источник, статус проверки и команду запуска. Исходные задания храните в `materials/`, код в `src/`, результаты по идентификаторам в `runs/`, готовые отчёты в `report/`. Зависимости и конфигурации принадлежат конкретной статье.

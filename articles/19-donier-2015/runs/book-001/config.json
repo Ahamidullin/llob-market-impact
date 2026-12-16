@@ -1,0 +1,6 @@
+{
+  "run_id": "book-001",
+  "input": "dynamics-001",
+  "q_over_Q": 0.001,
+  "time_nodes": 16
+}

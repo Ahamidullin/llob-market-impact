@@ -1,0 +1,9 @@
+{
+  "run_id": "book-experiment-001",
+  "input": "book-001",
+  "rates": [1, 10],
+  "target_error": 0.1,
+  "q_over_Q_range": [0.000001, 3],
+  "curve_points": 121,
+  "max_relative_check_delta": 0.01
+}

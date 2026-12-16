@@ -1,0 +1,3 @@
+scenario,r,T,Q,target_error,q_critical_over_Q,delta_vs_baseline,relative_delta_vs_baseline,refined_q_critical_over_Q,ode_q_critical_over_Q,robustness,bid_slope,q_reference_over_Q,relative_error_at_q_reference,run_id,trajectory_run,trajectory_file
+constant-buy-1,1,1.0,1.0,0.1,1.6925441307122888,0.0,0.0,1.6925441307122888,1.6925441307151585,1.6954975778642892e-12,0.5886998265296592,0.001,0.002710355406270848,book-experiment-001,dynamics-001,stop_1.csv
+constant-buy-10,10,0.1,1.0,0.1,1.7067085316148356e-05,-1.6925270636269727,-0.9999899163129596,1.7067085316553485e-05,1.7067085317276916e-05,6.612491664288506e-11,0.003509000501867191,0.001,0.7029025751001079,book-experiment-001,dynamics-001,stop_10.csv

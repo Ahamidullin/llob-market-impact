@@ -1,0 +1,22 @@
+{
+  "run_id": "book-figure4-overlay-001",
+  "input": [
+    "runs/book-001/quotes.csv",
+    "runs/book-figure4-quotes-001/metrics.csv",
+    "materials/article.pdf"
+  ],
+  "pdf_page": 9,
+  "post_stop_time_multiplier": 2,
+  "q_over_Q": 0.001,
+  "quadrature_nodes": 96,
+  "after_stop": [
+    1.1,
+    3.9,
+    57
+  ],
+  "near_stop": [
+    1.01,
+    1.09,
+    17
+  ]
+}

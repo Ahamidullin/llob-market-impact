@@ -1,3 +1,9 @@
 run_id,owner,purpose,input,code_version,status,path
 base-001,3,Стационарный стакан и постоянный темп,PDF 2015-03-03,e614bee,self_checked,runs/base-001
 dynamics-001,4,Траектории и динамика (рис. 3/6/7),base-001,sha256-c89310a1b6b5,self_checked,runs/dynamics-001
+book-001,5,Котировки и профили (рис. 4/5/8),dynamics-001,sha256-a7a96e32fe8e,self_checked,runs/book-001
+book-experiment-001,5,Граница линейного приближения bid,book-001 + dynamics-001,sha256-439c3467a2d2,self_checked,runs/book-experiment-001
+book-figure4-audit-001,5,Независимая проверка диффузии после остановки (рис. 4),PDF + dynamics-001 + book-001,sha256-9476f7578bea,self_checked,runs/book-figure4-audit-001
+book-figure4-quotes-001,5,"Объём, ценовая сетка и чтение bid/ask (рис. 4)",PDF + метод book-figure4-audit-001,sha256-9446da6665ff,self_checked,runs/book-figure4-quotes-001
+book-figure4-overlay-001,5,Наложение рис. 4 и остатки варианта,PDF + book-001 + book-figure4-quotes-001,sha256-de9d46c4d43e,self_checked,runs/book-figure4-overlay-001
+book-figure4-early-001,5,Ранний ноль стакана при r=100,PDF + book-figure4-quotes-001,sha256-8f880d944fd6,self_checked,runs/book-figure4-early-001

@@ -1,0 +1,32 @@
+{
+  "run_id": "book-figure4-audit-001",
+  "input": [
+    "dynamics-001",
+    "book-001"
+  ],
+  "r": [
+    1,
+    10,
+    100
+  ],
+  "units": {
+    "D": 1,
+    "J": 1,
+    "T": 1
+  },
+  "quote_probes": [
+    1.25,
+    2.0,
+    3.8
+  ],
+  "q_over_Q": 0.001,
+  "pdf_page": 9,
+  "first_t": 1.1,
+  "last_t": 3.9,
+  "n": 57,
+  "orders": [
+    96,
+    192
+  ],
+  "gaussian_cutoff": 14.0
+}

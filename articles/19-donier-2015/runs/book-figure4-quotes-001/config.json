@@ -1,0 +1,25 @@
+{
+  "run_id": "book-figure4-quotes-001",
+  "pdf_page": 9,
+  "input": "book-figure4-audit-001 (method) + bundled PDF (curves)",
+  "r": [
+    1,
+    10,
+    100
+  ],
+  "q_over_Q": 0.001,
+  "t_over_T_window": [
+    1.1,
+    3.96
+  ],
+  "probes": [
+    1.25,
+    2.0,
+    3.8
+  ],
+  "pdf_point_perturbation": {
+    "vector": 0.05,
+    "visual": 0.55
+  },
+  "quadrature_nodes": 96
+}
