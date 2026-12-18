@@ -1,37 +1,48 @@
-# LLOB · репликация Donier et al. (2015)
+# Donier et al. (2015)
 
-[Общая сборка за 18 декабря: результаты, таблицы и статус приёмки](report/assembly/README.md)
-База участника 3 для цепочки 3 → 4 → 5. Статус base-001 — собственные численные проверки пройдены, ожидается рецензия участника 2. Команды ниже выполнять из папки статьи (`cd articles/19-donier-2015` из корня).
+[Paper](materials/article.pdf) · [Results](report/assembly/README.md) · [Run index](index.csv) · [Review notes](notes/review.md)
 
-## Установка и сборка на CPU
-Проверено с CPython 3.14.6 на macOS. Нужен Python с pip. Для Windows активировать .venv через Scripts/activate.
+The locally linear order book (LLOB) model relates trading volume to price changes. We reproduce the model in Figures 2–8 and test an approximation for the price level needed to sell a fixed quantity.
+
+## Reproduce the results
+
+Run these commands from `articles/19-donier-2015` in a Python virtual environment.
+
 ```sh
-python3 -m venv .venv
-source .venv/bin/activate
 python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python src/rate_sweep.py
 python src/assemble.py
 ```
-В build/handoff находятся численные таблицы, графики и индекс. Сборка использует прогоны self_checked или accepted с явным статусом. Для окончательной выдачи участник 2 подтверждает результаты, затем владелец обновляет индекс. В experiment.csv собраны результаты расширения участника 5.
 
-## Пересчёт и оформление
-Для нового прогона скопировать configs/base.json в configs/repeat.json и задать новый run_id, например base-002. Выполнить:
+- `rate_sweep.py` recalculates [the rate sweep](report/rate_sweep.csv) and [the curvature comparison](report/curvature.csv). It prints the buying rates where each method reaches 10% error.
+- `assemble.py` collects the indexed runs, their comparison and experiment tables, and both extension tables in `build/handoff/`. Running it again replaces that output directory. With the archived figures present, assembly alone uses the Python standard library.
+
+## Model and runs
+
+| Component | Method | Output |
+| --- | --- | --- |
+| Constant-rate buying | [Stationary book and Eq. (12)](src/base.py) | [Figure 2](runs/base-001/figure2.png) |
+| Price dynamics | [Integral equation (9)](src/solver.py) and [independent checks](ROLE4.md) | [Stop](runs/dynamics-001/figure3.png), [reversal](runs/dynamics-001/figure6.png), [information](runs/dynamics-001/figure7.png) |
+| Order book | [Profiles and quotes](src/book.py) | [Figure 4](runs/book-001/figure4.png), [Figure 5](runs/book-001/figure5.png), [Figure 8](runs/book-001/figure8.png) |
+| Sale size | [Slope approximation](src/book_experiment.py) | [Thresholds by sale size](report/assembly/experiment.csv) |
+| Buying rate | [Curvature correction](src/rate_sweep.py) | [30 scenarios](report/curvature.csv) |
+
+We set price diffusion $D$ and background trading rate $J$ to one. The fund buys $Q=m_0T$ shares in time $T$ at relative rate $r=m_0/J$. Figure 2 holds duration fixed and varies volume. The quote experiments hold volume fixed and vary duration.
+
+## Recalculate individual runs
+
+Choose fresh run IDs to preserve the archived outputs. For the baseline, copy [base.json](configs/base.json) to `configs/repeat.json` and set `run_id` to `base-repeat`. The other commands use their configured upstream inputs unless you change the input paths in the corresponding config.
+
 ```sh
 python src/base.py configs/repeat.json
-python src/plot.py runs/base-002
+python src/plot.py runs/base-repeat
+python src/dynamics.py configs/dynamics.json --id dynamics-repeat
+python src/plot_dynamics.py runs/dynamics-repeat
+python src/book.py configs/book.json --id book-repeat
+python src/plot_book.py runs/book-repeat
+python src/book_experiment.py configs/book-experiment.json --id experiment-repeat
+python src/plot_book.py runs/experiment-repeat
 ```
-Чтобы обновить только вид готовой базы, выполнить `python src/plot.py runs/base-001`. Все графики читаются из CSV. Новую версию расчёта зарегистрировать в index.csv. Лог сохраняет коммит на момент запуска. Перед расчётом зафиксировать изменения кода.
 
-## Что читает участник 4
-runs/base-001/config.json фиксирует выбор единиц D=J=T=1. D имеет размерность цена²/время, J и m0 — объём/время, T — время, Q=m0T — объём, L=J/D — объём/цена². I и y — приращения цены в системе отсчёта невозмущённой цены. r, A, Y и t/T безразмерны. Все CSV в UTF-8, запятая, десятичная точка.
-- scaling.csv: r=m0/J, A из (12), Y=A/√r, m0, Q, I=A√(DT). Изменяется интенсивность при постоянных D,J,T.
-- execution.csv: эталон исполнения положительного метаордера. r, t_over_T, t, y=A√(Dt), y_over_yT=√(t/T). Для общего решателя сравнить ненормированный y и относительное отклонение при t>0, абсолютное при t=0. После остановки использовать собственное решение (16).
-- book.csv: y, phi из (4) и phi_linear из (6). ν=1 и λ=J√(ν/D)=1 выбраны только для демонстрации конечной ширины. Для LLOB предел ν,λ→0 при фиксированном J.
-- comparison.csv: выборочные приближённые значения синей кривой из PDF и расчёт, процент = 100(расчёт/ориентир−1). checks.json: диагностика сходимости и пределов.
-- Рис. 3 требует r=0.1,1,10. Для рис. 4 взять r=1,10,100 и q/Q=0.001 только для котировок. На рис. 4 авторы фиксируют Q между исполнениями: при переходе из наших единиц выбрать T=Q/(Jr), использовать t=T·t_over_T и y=A√(DT)·y_over_yT. Рис. 5: r=1,10 и t=0.01,0.1,1. Рис. 6: конечные r=1,10,1000, предельные кривые отдельно. Источник настроек — подписи рис. 3–6, PDF с. 8–11.
-
-## Профили, котировки и расширение
-[Комплект участника 5](ROLE5.md) включает карту панелей, сверку с PDF, ссылки на прогоны и команды для повторения.
-
-## Работа команды
-Ветки role3-base, role4-dynamics, role5-book; участники открывают PR, участник 2 фиксирует замечания в notes/review.md, участник 3 объединяет принятые изменения. До 10 декабря — передача базы участникам 2 и 4. До 12-го участник 4 передаёт участнику 5 траектории. Для новых этапов — отдельная папка runs/<run_id> с конфигурацией, входным ID, численными CSV, командой, версией кода, логом и экспортами PNG/PDF. Добавить строку в index.csv, сверку в comparison.csv, сравнение сценариев участника 5 в experiment.csv. Ветки и имена новых сценариев подлежат подтверждению командой.
-К 15 декабря — сверить принятые PR и собрать результаты одной командой. К 16-му — передать участникам 1 и 2 итоговый тег, артефакты и ссылку на замечания. Выступление 19 декабря.
+The [dynamics audit](ROLE4.md) and [order book notes](ROLE5.md) describe numerical checks and figure readings. Optional PDF checks use [additional dependencies](audit/requirements.txt). The eight archived runs retain their original `self_checked` status.

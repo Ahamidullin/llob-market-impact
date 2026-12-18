@@ -43,7 +43,7 @@
 | ID | Результат | Зависимости и файлы |
 |---|---|---|
 | `book-001` | Рис. 4, 5, 8 | `dynamics-001/stop_{1,10,100}.csv`, оба входных `config.json`, статья и ориентиры [book.csv](reference/book.csv). Выходы [quotes.csv](runs/book-001/quotes.csv), [profiles.csv](runs/book-001/profiles.csv), [comparison.csv](runs/book-001/comparison.csv), [лог и хеши](runs/book-001/log.txt) |
-| `book-experiment-001` | Граница линейной оценки bid и график | Наблюдение `book-001` и история `dynamics-001/stop_{1,10}.csv`. Выходы [experiment.csv](runs/book-experiment-001/experiment.csv), [error_curve.csv](runs/book-experiment-001/error_curve.csv), [лог и хеши](runs/book-experiment-001/log.txt), [материал для докладчика](report/role-5-talk.md) |
+| `book-experiment-001` | Граница линейной оценки bid и график | Наблюдение `book-001` и история `dynamics-001/stop_{1,10}.csv`. Выходы [experiment.csv](runs/book-experiment-001/experiment.csv), [error_curve.csv](runs/book-experiment-001/error_curve.csv), [лог и хеши](runs/book-experiment-001/log.txt), [поправка на кривизну](report/curvature.csv) |
 | `book-figure4-audit-001` | Контроль рис. 4 после остановки | Приложенный PDF, `dynamics-001/stop_{1,10,100}.csv`, `book-001/quotes.csv`. [Отчёт, график и сверки](runs/book-figure4-audit-001/README.md) |
 | `book-figure4-quotes-001` | Контроль объёма и дискретизации bid/ask | Приложенный PDF и метод диффузии из `book-figure4-audit-001`. [Отчёт, допуски и график](runs/book-figure4-quotes-001/README.md) |
 | `book-figure4-overlay-001` | Наложение трёх версий рис. 4 и остатки по панелям | Приложенный PDF, `book-001/quotes.csv`, `book-figure4-quotes-001/metrics.csv`. [График и таблицы](runs/book-figure4-overlay-001/README.md) |

@@ -6,7 +6,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-with open('index.csv') as f:
+with open('index.csv', encoding='utf-8', newline='') as f:
     rows=list(csv.DictReader(f))
 with tempfile.TemporaryDirectory(dir='.') as tmp:
     out=Path(tmp)/'handoff'
@@ -23,17 +23,19 @@ with tempfile.TemporaryDirectory(dir='.') as tmp:
         for name,records in tables.items():
             src=folder/f'{name}.csv'
             if src.is_file():
-                with src.open() as f:
+                with src.open(encoding='utf-8', newline='') as f:
                     records.extend(dict(item,run_id=row['run_id'],status=row['status']) for item in csv.DictReader(f))
     for name,records in tables.items():
         fields=list(dict.fromkeys(k for record in records for k in record))
         if not fields:
             fields=['scenario','factor','metric','delta','robustness','run_id','status']
-        with (out/f'{name}.csv').open('w') as f:
+        with (out/f'{name}.csv').open('w', encoding='utf-8', newline='') as f:
             writer=csv.DictWriter(f,fieldnames=fields)
             writer.writeheader()
             writer.writerows(records)
     shutil.copy('index.csv',out)
+    for name in ('rate_sweep.csv', 'curvature.csv'):
+        shutil.copy(Path('report') / name, out)
     dst=Path('build/handoff')
     dst.parent.mkdir(exist_ok=True)
     if dst.exists():

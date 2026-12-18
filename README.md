@@ -1,18 +1,34 @@
-# Командные репликации статей
+# Nonlinear market impact
 
-[Общая сборка за 18 декабря: результаты, таблицы и статус приёмки](articles/19-donier-2015/report/assembly/README.md)
-В каждой папке `articles/` собраны материалы одной статьи, численные результаты и команды для их воспроизведения.
+Numerical replication of [Donier, Bonart, Mastromatteo and Bouchaud (2015)](articles/19-donier-2015/materials/article.pdf), *A fully consistent, minimal model for non-linear market impact*.
 
-| Статья | Результат | Воспроизведение |
-|---|---|---|
-| № 19 · Donier, Bonart, Mastromatteo, Bouchaud (2015). *A fully consistent, minimal model for non-linear market impact* | [Отчёт участника 3](articles/19-donier-2015/report/role-3.pdf) · [рисунок 2](articles/19-donier-2015/runs/base-001/figure2.png) · [профили и эксперимент участника 5](articles/19-donier-2015/ROLE5.md) | [Инструкции и формат передачи](articles/19-donier-2015/README.md) · [индекс прогонов](articles/19-donier-2015/index.csv) |
+[Results](articles/19-donier-2015/report/assembly/README.md) · [Reproduction guide](articles/19-donier-2015/README.md) · [Source code](articles/19-donier-2015/src) · [Tests](articles/19-donier-2015/tests)
 
-## Добавление следующей статьи
-Создайте папку `articles/<номер>-<автор>-<год>/` и добавьте строку в каталог выше. В README статьи укажите источник, статус проверки и команду запуска. Исходные задания храните в `materials/`, код в `src/`, результаты по идентификаторам в `runs/`, готовые отчёты в `report/`. Зависимости и конфигурации принадлежат конкретной статье.
+## Replication
 
-## Работа с текущей статьёй
+We reproduced the transition from linear to square-root impact and compared our calculations with [177 points from Figures 2–8](articles/19-donier-2015/report/assembly/comparison.csv). Some differences remain after trading stops or reverses.
+
+## Extension
+
+How far below the current price must a trader go to sell a fixed quantity? We used the full latent order book as a benchmark and estimated that distance from the local slope, then added curvature. The table counts how often the distance error stayed below 10% across ten buying rates.
+
+| Sale size | Slope only | Slope and curvature |
+| --- | ---: | ---: |
+| 0.01% of the purchase | 7/10 | 10/10 |
+| 0.1% of the purchase | 5/10 | 8/10 |
+| 1% of the purchase | 3/10 | 6/10 |
+| **All scenarios** | **15/30** | **24/30** |
+
+Curvature reduced the error in [all 30 model scenarios](articles/19-donier-2015/report/curvature.csv). The comparison measures accuracy against the model at the end of buying. We have no transaction data for an empirical test.
+
+## Quick start
+
 ```sh
 cd articles/19-donier-2015
-python3 src/assemble.py
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests
+python src/rate_sweep.py
+python src/assemble.py
 ```
-Комплект появится в `build/handoff/` внутри папки статьи. Готовая сборка использует сохранённые числа и рисунки. Полный пересчёт и установка зависимостей описаны в README статьи. Статус base-001 — собственные проверки пройдены, ожидается рецензия участника 2.
+
+The last command collects the eight archived runs and the extension tables in `build/handoff/`.

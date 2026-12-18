@@ -1,4 +1,9 @@
 .venv/
+.idea/
 __pycache__/
 .DS_Store
 build/
+
+# Local presentation and speaking notes
+/articles/19-donier-2015/report/defense/
+/articles/19-donier-2015/report/role-5-talk.md

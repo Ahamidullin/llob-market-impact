@@ -1,30 +1,43 @@
-# Donier et al. (2015) · сборка для выступления
-18 декабря 2026 года · роли 3, 4 и 5 · версия `donier-19-rc1`
+# Replication results
 
-[Сверка с оригиналом, 177 точек](comparison.csv) · [Новый эксперимент, 2 сценария](experiment.csv) · [Индекс 8 прогонов](../../index.csv) · [Карта репликации и замечания](../../notes/review.md)
+[Paper](../../materials/article.pdf) · [177 figure readings](comparison.csv) · [Sale-size experiment](experiment.csv) · [Rate sweep](../rate_sweep.csv) · [Curvature estimates](../curvature.csv)
 
-## Что показать на выступлении
+We compared our numerical solutions with approximate values read from the published figures. Each panel uses its own normalization. The source figures limit the precision of the comparison.
 
-| Рисунок статьи | Что сравнивали | Что получилось в реплике | Прогон |
-|---|---|---|---|
-| 1 — схема, 2 — влияние | Стационарный наклон и обе панели при постоянном темпе | Наклон −0,995 при теоретическом −1. В шести точках рис. 2 максимальное относительное расхождение со считанной кривой 0,11%. | [base-001](../../runs/base-001) |
-| 3 — затухание | Цена относительно пика при остановке покупок | Основная панель совпадает в выбранных точках с точностью 0,00020. Во вставке при r=10 и t/T=10 расчёт 0,21393, в PDF ≈0,1775. | [dynamics-001](../../runs/dynamics-001/figure3.png) |
-| 4 — bid/ask | Котировки для q/Q=0,001 при одинаковом объёме метаордера | Асимметрия видна. После остановки уровни расходятся. При r=10 и t/T=2 средняя цена 0,456 от пика, в PDF ≈0,372. Варианты времени и ценовой сетки разобраны отдельно. | [book-001](../../runs/book-001/figure4.png) · [проверка наложением](../../runs/book-figure4-overlay-001/README.md) |
-| 5 и 8 — профили | Форма стакана, пики и изменение масштаба | В выбранных точках максимум абсолютного отклонения 0,00287 для рис. 5 и 0,00455 для рис. 8, каждый в единицах своей оси. | [рис. 5](../../runs/book-001/figure5.png) · [рис. 8](../../runs/book-001/figure8.png) |
-| 6 — реверс | Смена знака торгового потока | При r=10 в момент 1,1T цена относительно пика −0,133, в PDF ≈+0,029. Независимый решатель подтвердил отрицательный знак. Причина расхождения открыта. | [dynamics-001](../../runs/dynamics-001/figure6.png) · [аудит](../../ROLE4.md) |
-| 7 — компоненты | Механическая и информационная части влияния | Разность с оцифрованными кривыми менее 0,00027 в выбранных точках. | [dynamics-001](../../runs/dynamics-001/figure7.png) |
+| Figure | Test | Result |
+| --- | --- | --- |
+| [2](../../runs/base-001/figure2.png) | Impact and volume | The largest relative gap across six readings was 0.11%. The stationary slope was −0.995 against a theoretical −1. |
+| [3](../../runs/dynamics-001/figure3.png) | Decay after buying | The largest gap on the main panel was 0.00020 of peak impact. At $r=10$ and $t=10T$, the inset gives about 17.75% of peak versus 21.39% in our calculation. |
+| [4](../../runs/book-001/figure4.png) | Bid and ask | We reproduced the asymmetry. At $r=10$ and $t=2T$, the paper gives about 37.2% of peak versus 45.6% in our calculation. |
+| [5](../../runs/book-001/figure5.png) and [8](../../runs/book-001/figure8.png) | Book profiles | Maximum absolute gaps were 0.00287 and 0.00455 in the respective axis units. |
+| [6](../../runs/dynamics-001/figure6.png) | Reversal | At $r=10$ and $t=1.1T$, the paper gives about +2.9% of peak versus −13.3% in our calculation. A [second solver](../../ROLE4.md) confirmed the negative sign. |
+| [7](../../runs/dynamics-001/figure7.png) | Information and mechanical impact | The absolute gap was below 0.00027 at the sampled points. |
 
-**Эксперимент.** Насколько крупную продажу можно оценивать по локальному наклону bid сразу после окончания покупки? При фиксированных Q=D=J=1 измеряем запрашиваемый объём q/Q, на котором линейная оценка завышает расстояние до bid на 10%. Больший порог означает более широкую область применимости. Для r=1 порог ≈1,69, для r=10 — ≈0,0000171. На объёме q/Q=0,001 ошибки составляют 0,27% и 70,29%. Максимальный относительный сдвиг порога при проверках квадратуры и по профилю из ОДУ — менее 6,7 × 10⁻¹¹. Результат относится к двум режимам модели в момент окончания покупки. [График](../../runs/book-experiment-001/figure_experiment.png) · [условия сравнения](../../ROLE5.md)
+## Estimating the distance to the bid
 
-## Как повторить и проверить
+We fix $Q=D=J=1$ and request a sale of size $q$ when buying ends. The reference distance $d$ is the drop from the current price needed to find enough buyers in the full profile from Eq. (11). At $q/Q=0.1\%$, this distance rises from 0.0581 to 0.4433 as the buying rate rises from 1 to 10.
 
-Из корня репозитория после переключения на тег:
-```sh
-cd articles/19-donier-2015
-python3 src/assemble.py
-```
-В `build/handoff/` появятся оба сводных CSV, индекс и восемь каталогов с исходными численными результатами, рисунками и логами. Каждый каталог назван по ID прогона. Для размеров и единиц сверки см. подписи рисунков и описания этапов. В агрегированном CSV поля разных этапов сохранены под исходными именами. Пустое поле означает, что столбца у соответствующего источника нет.
+The [sale-size experiment](../../src/book_experiment.py) varies $q$ and records when a straight-line approximation overestimates the distance by 10%. The threshold falls from 169.25% of the purchase at $r=1$ to 0.00171% at $r=10$. The first value extrapolates beyond the original purchase.
 
-Исходные версии этапов: `933e7ae` (база), `3d6d8b2` (динамика), `a24c672` (стакан и эксперимент). Ветка стакана включает коммит динамики. Проверка интеграции включала 13 тестов, сверку файлов с SHA-256 в логах и сборку из сохранённых чисел. Для тестов установить зависимости по [инструкции статьи](../../README.md) и выполнить `python -m unittest discover -s tests -v`.
+The [rate experiment](../../src/rate_sweep.py) adds the curvature of buyer density on the bid side. For local slope $s$ and second derivative $k$, we solve for the positive distance $d$.
 
-**Приёмка.** В индексе все восемь прогонов имеют статус `self_checked`. В заметках есть разрешение использовать эталон до T. Итоговое решение участника 2 по комплекту ещё не зафиксировано в этих материалах. Для технической передачи используется тег-кандидат; после рецензии решение вносится в карту и индекс.
+$$
+q \approx \frac{s d^2}{2} + \frac{k d^3}{6}
+$$
+
+The first term uses slope alone. The second accounts for buyers the straight line misses. Both coefficients come from the model in Appendix C.
+
+| Buying rate | Full distance | Slope error | Error with curvature |
+| ---: | ---: | ---: | ---: |
+| 1 | 0.0581 | 0.271% | 0.001% |
+| 6 | 0.2184 | 13.64% | 1.77% |
+| 8 | 0.3274 | 33.03% | 6.87% |
+| 10 | 0.4433 | 70.29% | 18.40% |
+
+For this 0.1% sale, the 10% error threshold moves from $r=5.38$ to $r=8.69$. Across three sale sizes and ten rates, curvature reduced absolute error in every case. Six estimates still exceeded 10% error. At $r=10$ and a sale of 1% of the purchase, the corrected error reached 50.65%.
+
+These results concern a local approximation at the instant buying stops. Accuracy on live quotes and performance during recovery remain untested.
+
+## Sources
+
+The [run index](../../index.csv) records the inputs and review status. The original implementation stages are `933e7ae` (baseline), `3d6d8b2` (dynamics), `a24c672` (order book) and `ec1d2f2` (assembly). The two new CSV files are separate from the archived runs. [Reproduction instructions](../../README.md) cover both.
